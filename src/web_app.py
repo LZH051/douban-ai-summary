@@ -1,10 +1,13 @@
+import json
 import logging
+import math
 import os
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.request import Request as URLRequest, urlopen
 
 from fastapi import FastAPI, Form, HTTPException, Request
 from fastapi.exception_handlers import request_validation_exception_handler
@@ -378,38 +381,96 @@ def movie_detail(request: Request, movie_id: int):
         )
 
 
+MOVIE_EMBEDDING_MODEL = "doubao-embedding-vision-251215"
+MOVIE_EMBEDDING_URL = "https://ark.cn-beijing.volces.com/api/v3/embeddings/multimodal"
+
+
+def search_neon_movies(database: Session, query: str) -> tuple[str, list]:
+    indexed = database.scalar(text("""
+        SELECT to_regclass('movie_embeddings') IS NOT NULL
+    """))
+    if not indexed or not database.scalar(
+        text("SELECT EXISTS (SELECT 1 FROM movie_embeddings WHERE model_name = :model)"),
+        {"model": MOVIE_EMBEDDING_MODEL},
+    ):
+        return "no_index", []
+
+    key = os.getenv("AI_API_KEY", "").strip()
+    if not key:
+        return "search_error", []
+    if not query:
+        return "ready", []
+
+    payload = {
+        "model": MOVIE_EMBEDDING_MODEL,
+        "input": [{"type": "text", "text": query}],
+        "encoding_format": "float",
+    }
+    request = URLRequest(
+        MOVIE_EMBEDDING_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urlopen(request, timeout=8) as response:
+        data = json.load(response)["data"]
+    if isinstance(data, list):
+        data = data[0]
+    vector = data["embedding"]
+    if len(vector) != 2048 or not all(math.isfinite(value) for value in vector) or not any(vector):
+        raise ValueError("Invalid movie query embedding")
+
+    rows = database.execute(text("""
+        SELECT movie_id, 1 - (embedding <=> CAST(:query AS vector)) AS score
+        FROM movie_embeddings
+        WHERE model_name = :model
+        ORDER BY embedding <=> CAST(:query AS vector), movie_id
+        LIMIT 6
+    """), {"query": json.dumps(vector, allow_nan=False), "model": MOVIE_EMBEDDING_MODEL})
+    return "ready", rows.mappings().all()
+
+
 @app.get("/search", response_class=HTMLResponse)
 def semantic_search_page(request: Request, q: str = ""):
     q = q.strip()[:80]
     with SessionLocal() as database:
         user = get_user(request, database)
-        import semantic_index
-        from embeddings import (
-            ApiEmbedder,
-            HashingEmbedder,
-            api_embedder_configured,
-        )
-
-        state = "ready"
         matches = []
         movies = []
-        signature = semantic_index.index_embedder_signature()
-        if not semantic_index.index_ready():
-            state = "no_index"
-        elif q:
-            if signature and signature.startswith("api:"):
-                if not api_embedder_configured():
-                    state = "no_embedder_config"
+        signature = None
+        if engine.dialect.name == "postgresql":
+            try:
+                state, matches = search_neon_movies(database, q)
+            except Exception as error:
+                logger.warning("Neon 语义检索失败: %s", type(error).__name__)
+                state = "search_error"
+            signature = f"api:{MOVIE_EMBEDDING_MODEL}"
+        else:
+            import semantic_index
+            from embeddings import (
+                ApiEmbedder,
+                HashingEmbedder,
+                api_embedder_configured,
+            )
+
+            state = "ready"
+            signature = semantic_index.index_embedder_signature()
+            if not semantic_index.index_ready():
+                state = "no_index"
+            elif q:
+                if signature and signature.startswith("api:"):
+                    if not api_embedder_configured():
+                        state = "no_embedder_config"
+                    else:
+                        embedder = ApiEmbedder()
                 else:
-                    embedder = ApiEmbedder()
-            else:
-                embedder = HashingEmbedder()
-            if state == "ready":
-                try:
-                    matches = semantic_index.search(q, embedder, top_k=6)
-                except Exception:
-                    logger.exception("语义检索失败 q=%s", q)
-                    state = "search_error"
+                    embedder = HashingEmbedder()
+                if state == "ready":
+                    try:
+                        matches = semantic_index.search(q, embedder, top_k=6)
+                    except Exception:
+                        logger.exception("本地语义检索失败")
+                        state = "search_error"
         if matches:
             by_id = {
                 movie.movie_id: movie
