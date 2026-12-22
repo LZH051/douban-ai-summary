@@ -1,6 +1,7 @@
 """日志基础设施测试：configure_logging 必须分级输出并落文件。"""
 
 import logging
+from unittest.mock import patch
 import sys
 import tempfile
 from pathlib import Path
@@ -11,11 +12,14 @@ import logging_setup
 
 
 def test_logging_setup() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, patch.object(
+        logging_setup.logging, "getLogger", return_value=logging.Logger("isolated")
+    ):
         log_file = Path(tmp) / "app.log"
         logging_setup.configure_logging(log_file=log_file, force=True)
 
         logger = logging.getLogger("test.module")
+        logger.name = "test.module"
         logger.debug("debug 信息不应落盘")
         logger.info("信息级别日志")
         logger.warning("警告级别日志")
@@ -35,6 +39,8 @@ def test_logging_setup() -> None:
             for line in log_file.read_text(encoding="utf-8").splitlines()
             if "只出现一次" in line
         ]
+        for handler in logger.handlers:
+            handler.close()
         assert len(lines) == 1, lines
 
     print("LOGGING_SETUP_TEST=PASS")

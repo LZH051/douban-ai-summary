@@ -14,6 +14,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
+import retrieval
 from web_database import PROJECT_ROOT, SessionLocal
 from web_models import Movie
 
@@ -129,18 +130,24 @@ def index_embedder_signature() -> str | None:
 
 def search(query: str, embedder, top_k: int = 5) -> list[dict]:
     collection = get_collection(create=False)
-    vector = embedder.embed([query])[0]
+    if index_embedder_signature() != embedder.signature:
+        raise ValueError("索引与查询模型不一致，请重建索引")
+    if not collection.count():
+        return []
+    primary, _ = retrieval.parse(query)
+    vector = embedder.embed([primary])[0]
     result = collection.query(
         query_embeddings=[vector],
-        n_results=min(top_k, max(collection.count(), 1)),
+        n_results=collection.count(),
         include=["metadatas", "distances"],
     )
     matches = []
-    for metadata, distance in zip(result["metadatas"][0], result["distances"][0]):
+    for item_id, metadata, distance in zip(result["ids"][0], result["metadatas"][0], result["distances"][0]):
         matches.append({
+            "douban_id": int(item_id),
             "movie_id": metadata["movie_id"],
             "title": metadata["title"],
             "rating": metadata["rating"],
             "score": round(1 - distance, 4),   # cosine 距离 → 相似度
         })
-    return matches
+    return retrieval.rerank(query, matches, top_k)

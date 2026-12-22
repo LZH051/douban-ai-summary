@@ -1,3 +1,4 @@
+import retrieval
 import json
 import logging
 import math
@@ -385,7 +386,7 @@ MOVIE_EMBEDDING_MODEL = "doubao-embedding-vision-251215"
 MOVIE_EMBEDDING_URL = "https://ark.cn-beijing.volces.com/api/v3/embeddings/multimodal"
 
 
-def search_neon_movies(database: Session, query: str) -> tuple[str, list]:
+def search_neon_movies(database: Session, query: str, top_k: int = 6) -> tuple[str, list]:
     indexed = database.scalar(text("""
         SELECT to_regclass('movie_embeddings') IS NOT NULL
     """))
@@ -403,7 +404,7 @@ def search_neon_movies(database: Session, query: str) -> tuple[str, list]:
 
     payload = {
         "model": MOVIE_EMBEDDING_MODEL,
-        "input": [{"type": "text", "text": query}],
+        "input": [{"type": "text", "text": retrieval.parse(query)[0]}],
         "encoding_format": "float",
     }
     request = URLRequest(
@@ -421,13 +422,12 @@ def search_neon_movies(database: Session, query: str) -> tuple[str, list]:
         raise ValueError("Invalid movie query embedding")
 
     rows = database.execute(text("""
-        SELECT movie_id, 1 - (embedding <=> CAST(:query AS vector)) AS score
-        FROM movie_embeddings
-        WHERE model_name = :model
-        ORDER BY embedding <=> CAST(:query AS vector), movie_id
-        LIMIT 6
+        SELECT m.movie_id, m.douban_id, m.title, m.rating, 1 - (embedding <=> CAST(:query AS vector)) AS score
+        FROM movie_embeddings e JOIN movies m ON m.movie_id=e.movie_id
+        WHERE e.model_name = :model
+        ORDER BY embedding <=> CAST(:query AS vector), m.movie_id
     """), {"query": json.dumps(vector, allow_nan=False), "model": MOVIE_EMBEDDING_MODEL})
-    return "ready", rows.mappings().all()
+    return "ready", retrieval.rerank(query, rows.mappings().all(), top_k)
 
 
 @app.get("/search", response_class=HTMLResponse)
@@ -487,10 +487,15 @@ def semantic_search_page(request: Request, q: str = ""):
                 for match in matches
                 if match["movie_id"] in by_id
             ]
-        return render(
+        shown = {movie.movie_id for movie, _ in movies}
+        trace = retrieval.snapshot(q, [dict(m) for m in matches if m["movie_id"] in shown],
+                                   signature=signature)
+        response = render(
             request, "search.html", user=user, q=q, state=state,
             results=movies, embedder_signature=signature,
         )
+        response.headers["X-Trace-ID"] = trace["trace_id"]
+        return response
 
 
 @app.get("/register", response_class=HTMLResponse)

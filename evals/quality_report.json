@@ -1,0 +1,860 @@
+{
+  "total": 50,
+  "rule_pass": 50,
+  "benchmark": 10,
+  "coverage_pass": 10,
+  "reviewed": 0,
+  "release_ready": false,
+  "items": [
+    {
+      "douban_id": 1292052,
+      "title": "肖申克的救赎",
+      "sha256": "c14b968113dd94256de4a37f070226ed987f2dbf0364b8d362ecd10a4c80afc8",
+      "length": 135,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291546,
+      "title": "霸王别姬",
+      "sha256": "d7a57564008705b52dd54888e150c568cf8b65a9b5d0c8c08f80dcebcee532ae",
+      "length": 147,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1296141,
+      "title": "控方证人",
+      "sha256": "eedf4a83fed2140b61d7f6dd04a9d66f88e027f16c6a4bfb6cb2491ee04a0086",
+      "length": 148,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1292722,
+      "title": "泰坦尼克号",
+      "sha256": "a2ccd2e16f44d79afd0e6b306d9483f8bf441841413992f1b726408f3efd44ad",
+      "length": 144,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1292720,
+      "title": "阿甘正传",
+      "sha256": "7a4dede03d751f6bc01b3f930a9ffd3304c9276aa885c901ee34c33d9e812c6f",
+      "length": 141,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1292063,
+      "title": "美丽人生",
+      "sha256": "950236aa30c25c2d872b3b2dd66a8a6ae1c1badcadaddcf7d7476f58e010be71",
+      "length": 148,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1295124,
+      "title": "辛德勒的名单",
+      "sha256": "6b44e882c4f27aceb0655c20ec9e7dcba62713712de6c9c6b1c096a64bf7d8ed",
+      "length": 139,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1461403,
+      "title": "茶馆",
+      "sha256": "972623b7b6782a0a5f10d6ee71d1b6e930007656066c09afff82f8708ba31bce",
+      "length": 122,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1422283,
+      "title": "高山下的花环",
+      "sha256": "61e30f1518bd68c0bec333b39c643a459ec821c2713d1b8bee05d977c19541f5",
+      "length": 139,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1295644,
+      "title": "这个杀手不太冷",
+      "sha256": "647e6b853afabc4b0e755003642f4524585627d456c4b6646e486b318a9a0d47",
+      "length": 135,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291561,
+      "title": "千与千寻",
+      "sha256": "a67df5319d4f61ac5f164ec0dcb8d45a097176f2561314ada3cc242a47f904b8",
+      "length": 134,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 3541415,
+      "title": "盗梦空间",
+      "sha256": "80d415de26e3882b83fed72363f5c409ad651e5b0bc4fa1d5f81f84997abaede",
+      "length": 144,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1889243,
+      "title": "星际穿越",
+      "sha256": "18d34b0b1fe035c202dfb347e2542655eb4955a2714b6df9ac7d6ef5d5b8a592",
+      "length": 128,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1292064,
+      "title": "楚门的世界",
+      "sha256": "67d2301f58f5c14ff60716fa4fc484f77dde5311611e38b2fcaf3b8901000398",
+      "length": 136,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 3011091,
+      "title": "忠犬八公的故事",
+      "sha256": "4740cd447b80bd138c91b2285dc5736dfd74783ff19dbe46ebf476fc8dea8a23",
+      "length": 135,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1293182,
+      "title": "十二怒汉",
+      "sha256": "ccfa81ad286096e36615f3dd23fdd5596ca827e30dbb77fd118e0839df2e9a62",
+      "length": 141,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1418019,
+      "title": "大闹天宫",
+      "sha256": "346f2735ed6da10845bec02fe712815982ac079e074accd4b17dd8b94c53ab48",
+      "length": 131,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1307856,
+      "title": "背靠背，脸对脸",
+      "sha256": "eaf519143dfb2bdf892cb3e23e1bab763104e45195c269b75a2e2be553ccf781",
+      "length": 142,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 25662329,
+      "title": "疯狂动物城",
+      "sha256": "7cf4350d2bce71a92fe33d757c6a7c3b1fa2b8b050a7e09c7ce1648afcb54861",
+      "length": 134,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1292001,
+      "title": "海上钢琴师",
+      "sha256": "ebf8f9324f6984e738fbfd6c8d9ea026682e2f71e668de2cefbd8a42a8c71801",
+      "length": 125,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": true,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1307914,
+      "title": "无间道",
+      "sha256": "f98d4b48540b99152e07e4533ffa9d4f0bfdc80a387a7f390b6d41bb30f66437",
+      "length": 133,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 2131459,
+      "title": "机器人总动员",
+      "sha256": "8947bc3729645aa2f4d591bb28fffca2206f8d0851d4403b81dc9063b0da4e81",
+      "length": 133,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291549,
+      "title": "放牛班的春天",
+      "sha256": "27493b4488ee08b29b1d859095d9a8c4a8e21c2760cddaefc9b96b95faabba44",
+      "length": 136,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 6786002,
+      "title": "触不可及",
+      "sha256": "d37ada9c41389e60f36dc3a10116e81a6215fc79ca01818998f55478da9af219",
+      "length": 133,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291841,
+      "title": "教父",
+      "sha256": "ddb19b88571ecd8f0e239fa6f71fb3a201345885ad088f28ddfadfc0f0259ebb",
+      "length": 147,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 5912992,
+      "title": "熔炉",
+      "sha256": "f907dfd330265877f399e80cfa0e2220362f3d71a1103cf21995bd1e5d1c5520",
+      "length": 134,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1293172,
+      "title": "末代皇帝",
+      "sha256": "38dfdab46d6aefdefdd753275098fc22a5b5928ed012c5deedfa67640472ce85",
+      "length": 137,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1292365,
+      "title": "活着",
+      "sha256": "8e1a742857f795fffe536c362cb96cf90bee3fdf830eb00025223120cf865bf5",
+      "length": 133,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291552,
+      "title": "指环王3：王者无敌",
+      "sha256": "e141b0c8ff191e75e10057f6d799398986f49540d1ea248d0ba8083d5dcff7e2",
+      "length": 132,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1300267,
+      "title": "乱世佳人",
+      "sha256": "e9a867c9233e46ebb32120f4ab8328f382891ebb266884298f9f916693cdb4b7",
+      "length": 146,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 25958717,
+      "title": "海蒂和爷爷",
+      "sha256": "666b8d352307a9993bfb5af5a5e68943638a6db67da545aad91c0e0640ab9b05",
+      "length": 143,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 21937452,
+      "title": "素媛",
+      "sha256": "e5029a06d8531850932e89fd1c0b3b0281d0f6781827fcc8e45b3dd61b718935",
+      "length": 132,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1296736,
+      "title": "钢琴家",
+      "sha256": "1f7b2f9eda3dbf45c697c92f4304ea56b318a3ddd5fffd21f0ee34c50186e4e3",
+      "length": 136,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291858,
+      "title": "鬼子来了",
+      "sha256": "88fa2c880fbcea399d52cf6a2ad862b48df156b59cd6269fb84fab4b55105e2a",
+      "length": 150,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1299131,
+      "title": "教父2",
+      "sha256": "9265d8e0b6b653a6a15e7872d24417c7fb5106e687a5e83d60f89febb34be9e2",
+      "length": 135,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 36445098,
+      "title": "还有明天",
+      "sha256": "16bf9362821993e439b3d7c20a4f1a86eba6f1f6cd689f636afc58d5e6a654c2",
+      "length": 128,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 3442220,
+      "title": "海豚湾",
+      "sha256": "5ce2edd5abb532af39415e934d846b10500862e504f0f3120fa7b694df060628",
+      "length": 136,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1294371,
+      "title": "摩登时代",
+      "sha256": "4d4ec579379c46a1e64f6137f35c3a1b58aba432c2078fa17a78d680591af49a",
+      "length": 146,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1295399,
+      "title": "七武士",
+      "sha256": "397e20c0ef91fb8e67934d2c1fab4b714169d71a734f0da372abdd7600827922",
+      "length": 127,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1297880,
+      "title": "芙蓉镇",
+      "sha256": "24fc379c4245f577db0897d83796d1c87ea8b8590ae67fdf783f96339b423f84",
+      "length": 138,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1293908,
+      "title": "城市之光",
+      "sha256": "8ab9c9eeea096dff349d0da5d77ec3f74063e7af61910d87eb181d9eea29b86d",
+      "length": 132,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 3793023,
+      "title": "三傻大闹宝莱坞",
+      "sha256": "91e28c8f656a3b3fd3e1fab2573cb04f6e5f9da1968e2833252bc4f69c420c09",
+      "length": 145,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1292213,
+      "title": "大话西游之大圣娶亲",
+      "sha256": "ea15c6d4aba519fa7f2b1e33a73f89ff452446b5b8fe1d96fe1c5d188d1984a5",
+      "length": 134,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1295038,
+      "title": "哈利·波特与魔法石",
+      "sha256": "6ddbd4a4d83e37d8403e7fbd55d3761c152ca39af781048bccd1ad923f50cd25",
+      "length": 136,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291560,
+      "title": "龙猫",
+      "sha256": "ae66b82579d351cd07207b192a19168cafa7ce21cc2d84e95ed7983f2b0396c5",
+      "length": 131,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1851857,
+      "title": "蝙蝠侠：黑暗骑士",
+      "sha256": "d4c729173f8476fb6f2a78b81ac12996736d115b78de845cdd036ca7a70f4aa3",
+      "length": 137,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291583,
+      "title": "天空之城",
+      "sha256": "adfb247eefeafe693bf5595602fcb18f5db59c35e07b808de945c80709c8dd1f",
+      "length": 140,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291548,
+      "title": "死亡诗社",
+      "sha256": "e59372168a1183c3189a18ee847cbc5e286cadf3b11aa69106bbd576532895aa",
+      "length": 140,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291572,
+      "title": "指环王2：双塔奇兵",
+      "sha256": "ca076aace19a03fe05cad061925e8f35d84142a6ddac0900d4570001e9983d44",
+      "length": 136,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    },
+    {
+      "douban_id": 1291828,
+      "title": "天堂电影院",
+      "sha256": "f0159db186e5879e9a126d921c2e2c61313e02b018e9892d98ed162a6c967ab3",
+      "length": 132,
+      "checks": {
+        "length": true,
+        "single_paragraph": true,
+        "no_metadata": true
+      },
+      "instruction_ok": true,
+      "missing_terms": [],
+      "coverage_ok": null,
+      "facts_ok": null,
+      "hallucination_free": null,
+      "evidence": ""
+    }
+  ]
+}

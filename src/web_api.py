@@ -159,6 +159,20 @@ def semantic_search(q: str, top_k: int = Query(5, ge=1, le=20)):
     q = q.strip()[:80]
     if not q:
         raise HTTPException(status_code=422, detail="请提供查询词 q。")
+    from web_database import engine
+    import retrieval
+    if engine.dialect.name == "postgresql":
+        from web_app import search_neon_movies, MOVIE_EMBEDDING_MODEL
+        with SessionLocal() as database:
+            try:
+                state, results = search_neon_movies(database, q, top_k)
+            except Exception as exc:
+                raise HTTPException(status_code=503, detail="语义检索暂不可用") from exc
+        if state != "ready":
+            raise HTTPException(status_code=503, detail="语义检索暂不可用")
+        signature = f"api:{MOVIE_EMBEDDING_MODEL}"
+        trace = retrieval.snapshot(q, results, signature=signature)
+        return dict(query=q, embedder=signature, results=results, trace_id=trace["trace_id"])
     if not semantic_index.index_ready():
         raise HTTPException(
             status_code=503,
@@ -173,8 +187,14 @@ def semantic_search(q: str, top_k: int = Query(5, ge=1, le=20)):
         embedder = ApiEmbedder()
     else:
         embedder = HashingEmbedder()
+    try:
+        results = semantic_index.search(q, embedder, top_k=top_k)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="语义检索暂不可用") from exc
+    trace = retrieval.snapshot(q, results, signature=signature)
     return {
+        "trace_id": trace["trace_id"],
         "query": q,
         "embedder": signature,
-        "results": semantic_index.search(q, embedder, top_k=top_k),
+        "results": results,
     }

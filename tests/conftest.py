@@ -14,7 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 _TMP_DIR = tempfile.mkdtemp(prefix="douban-pytest-")
-os.environ.setdefault("DATABASE_URL", f"sqlite:///{_TMP_DIR}/web.db")
+os.environ["DATABASE_URL"] = f"sqlite:///{_TMP_DIR}/web.db"
 os.environ.setdefault("SESSION_SECRET", "pytest-session-secret")
 
 import pytest  # noqa: E402

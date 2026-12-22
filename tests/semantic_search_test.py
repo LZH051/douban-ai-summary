@@ -76,6 +76,11 @@ def test_search_page_and_api(chroma_tmp, client) -> None:
 
     api = client.get("/api/v1/search", params={"q": "监狱 越狱"}).json()
     assert api["results"][0]["title"] == "肖申克的救赎", api
+    assert len(api["trace_id"]) == len(page.headers["X-Trace-ID"]) == 32
+    assert api["results"][0]["douban_id"] == 1
+    movie_id = api["results"][0]["movie_id"]
+    assert f'href="/movies/{movie_id}"' in page.text
+    assert client.get(f"/api/v1/movies/{movie_id}").json()["title"] == "肖申克的救赎"
 
 
 def test_search_without_index_degrades(chroma_tmp, client) -> None:

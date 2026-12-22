@@ -2,6 +2,12 @@
 
 光影智选是一个基于 FastAPI 的电影信息网站，提供豆瓣电影 Top250 浏览、评分筛选、AI 摘要、用户收藏和正版视频平台搜索入口。
 
+## 离线回归与评测
+
+在 250 部电影、50 条历史剧情摘要和 30 条自建查询上，用本地字符二元组哈希向量比较原始排序与改写、年份过滤、片名及类型加权后的排序。28 条有目标查询的 Recall@5 从 44.05% 提高到 77.38%，另有 2 条预期无匹配的年份查询均返回空集。此实验仅用于开发回归，不代表线上模型效果。
+
+[评测方法与复现](docs/evaluation.md) · [逐条结果](evals/retrieval_report.json) · [摘要检查](evals/quality_report.json)
+
 ## 在线体验
 
 - 网站首页：<https://douban-ai-summary.vercel.app/>
@@ -9,7 +15,7 @@
 ## 当前数据
 
 - 电影：250 部
-- 已有 AI 摘要：5 条
+- 仓库短摘要缓存 5 条，另有 50 条历史剧情摘要供离线评测
 - 列表分页：每页 12 部，共 21 页
 - 数据库存储：本地使用 SQLite，公网使用 Neon PostgreSQL
 
@@ -36,7 +42,7 @@ AI 摘要保存在数据库中，普通用户浏览时不会重复调用 AI 接�
 
 - `/search` 页面与 `GET /api/v1/search?q=`：用一句话描述找电影（如"讲越狱的高分片"）
 - 语料 = 片名 + 豆瓣短评/简介 +（如有）AI 摘要，存入本地 Chroma 向量库
-- 本地先安装 RAG 依赖：`pip install -r requirements-rag.txt`（约 200MB+，故意不放主 requirements——会超出 Vercel 体积限制；Vercel 上语义检索走降级提示，本地/自有服务器可完整使用）
+- 本地先安装 RAG 依赖：`pip install -r requirements-rag.txt`（约 200MB+，故意不放主 requirements——会超出 Vercel 体积限制；PostgreSQL 路径使用 pgvector，需预先建立 movie_embeddings 表并配置查询模型）
 - 构建索引：`python src/build_index.py --confirm-paid-run`（需配置
   `AI_EMBEDDING_MODEL`；未配置时可用 `--offline-hash` 构建零费用的字面匹配索引做本地演示）
 - 幂等与成本控制：按 douban_id upsert，内容未变的电影不重复向量化

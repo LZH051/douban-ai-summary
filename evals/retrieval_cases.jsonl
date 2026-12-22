@@ -1,0 +1,30 @@
+{"case_id": "Q01", "category": "常规", "query": "肖申克的救赎", "expected": [1292052]}
+{"case_id": "Q02", "category": "常规", "query": "想看霸王别姬", "expected": [1291546]}
+{"case_id": "Q03", "category": "常规", "query": "找一下星际穿越", "expected": [1889243]}
+{"case_id": "Q04", "category": "常规", "query": "教父三部曲", "expected": [1291841, 1299131, 1294240]}
+{"case_id": "Q05", "category": "常规", "query": "黑客帝国系列", "expected": [1291843, 1304141, 1302467]}
+{"case_id": "Q06", "category": "常规", "query": "两部小森林", "expected": [25814705, 25814707]}
+{"case_id": "Q07", "category": "模糊", "query": "被冤枉的银行家在监狱里寻找自由", "expected": [1292052]}
+{"case_id": "Q08", "category": "模糊", "query": "一艘撞上冰山的大船上的爱情", "expected": [1292722]}
+{"case_id": "Q09", "category": "模糊", "query": "父亲把集中营说成游戏保护孩子", "expected": [1292063]}
+{"case_id": "Q10", "category": "模糊", "query": "两位京剧演员的爱恨纠葛", "expected": [1291546]}
+{"case_id": "Q11", "category": "模糊", "query": "从没下过船的天才琴手", "expected": [1292001]}
+{"case_id": "Q12", "category": "模糊", "query": "偷梦的人进入多层梦境", "expected": [3541415]}
+{"case_id": "Q13", "category": "同义", "query": "越狱重获自由", "expected": [1292052]}
+{"case_id": "Q14", "category": "同义", "query": "造梦师潜入梦境", "expected": [3541415]}
+{"case_id": "Q15", "category": "同义", "query": "大船沉没的爱情悲剧", "expected": [1292722]}
+{"case_id": "Q16", "category": "同义", "query": "楚门的人生真人秀", "expected": [1292064]}
+{"case_id": "Q17", "category": "同义", "query": "杀手和小女孩", "expected": [1295644]}
+{"case_id": "Q18", "category": "同义", "query": "小丑与蝙蝠侠对决", "expected": [1851857]}
+{"case_id": "Q19", "category": "年份与空集", "query": "1994年的犯罪电影", "expected": [1292052, 1295644, 1291832]}
+{"case_id": "Q20", "category": "年份与空集", "query": "1994年的阿甘正传", "expected": [1292720]}
+{"case_id": "Q21", "category": "年份与空集", "query": "1997年的泰坦尼克号", "expected": [1292722]}
+{"case_id": "Q22", "category": "年份与空集", "query": "1957年的控方证人", "expected": [1296141]}
+{"case_id": "Q23", "category": "年份与空集", "query": "2099年的爱情片", "expected": []}
+{"case_id": "Q24", "category": "年份与空集", "query": "1890年的电影", "expected": []}
+{"case_id": "Q25", "category": "干扰词", "query": "想看海上钢琴师，最好有战争场面", "expected": [1292001]}
+{"case_id": "Q26", "category": "干扰词", "query": "找盗梦空间，顺便看看星际穿越", "expected": [3541415]}
+{"case_id": "Q27", "category": "干扰词", "query": "阿甘正传，最好有钢琴音乐", "expected": [1292720]}
+{"case_id": "Q28", "category": "干扰词", "query": "找龙猫，其次考虑天空之城", "expected": [1291560]}
+{"case_id": "Q29", "category": "干扰词", "query": "教父2，最好还有机器人总动员那样的画面", "expected": [1299131]}
+{"case_id": "Q30", "category": "干扰词", "query": "寻梦环游记，最好像疯狂动物城", "expected": [20495023]}
