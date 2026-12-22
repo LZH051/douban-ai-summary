@@ -6,14 +6,15 @@ from pathlib import Path
 from uuid import uuid4
 
 CATALOG = json.loads(Path(__file__).with_name("movie_metadata.json").read_text("utf8"))
-YEAR = re.compile(r"(?<!\d)((?:18|19|20|21)\d{2})年(?!代|以前|以后|之前|之后|前|后|至)")
-WEAK = re.compile(r"[,，。；;]?\s*(?:顺便|其次|最好|如果有|附带|可以带点).*$")
+YEAR = re.compile(r"(?<!\d)((?:18|19|20|21)\d{2})年(?!代|左右|以来|以前|以后|之前|之后|前|后|至|到)")
+WEAK = re.compile(r"(?:[,，。；;]|\s)\s*(?:顺便|其次|最好|如果有|附带|可以带点).*$")
 
 
 def parse(query):
     primary = WEAK.sub("", query).strip() or query
     match = YEAR.search(primary)
-    if not match:
+    # 只处理单个明确年份，保留区间、多年份和年代描述的原始意图。
+    if not match or len(re.findall(r"(?<!\d)(?:18|19|20|21)\d{2}(?!\d)", primary)) != 1:
         return primary, None
     return YEAR.sub("", primary).strip(" 的，,") or "电影", int(match[1])
 

@@ -95,3 +95,10 @@ def test_trace_logs_only_safe_fields(caplog):
         trace = retrieval.snapshot("私人查询", [dict(douban_id=12, title="样片", score=.4)])
     assert trace["trace_id"] in caplog.text
     assert "私人查询" not in caplog.text and "prompt" not in caplog.text
+
+
+def test_preserve_main_intent_and_year_ranges():
+    for query in ("推荐最好的科幻片", "1994年到1997年的电影", "1994至1997年的爱情片",
+                  "1994年或1997年的电影", "1994年左右的影片", "1994年以来的电影"):
+        assert retrieval.parse(query) == (query, None)
+    assert retrieval.parse("1994年的电影，最好有爱情") == ("电影", 1994)
